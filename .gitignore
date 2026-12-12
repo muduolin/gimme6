@@ -22,6 +22,7 @@ coverage/
 .vercel/
 .wrangler/
 .vinext/
+.openai/
 
 # Local databases and storage
 *.sqlite
