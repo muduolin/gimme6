@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import "./globals.css";
 
@@ -8,7 +9,9 @@ export const metadata: Metadata = {
   icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
 };
 
-function Mark() { return <span className="mark" aria-hidden="true"><i/><i/><i/></span>; }
+function Mark() {
+  return <Image className="brand-icon" src="/favicon.svg" alt="" width={32} height={32} unoptimized />;
+}
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

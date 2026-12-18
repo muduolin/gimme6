@@ -1,6 +1,32 @@
 @import "tailwindcss";
 
-.moment-card .plan-row { display: block; font-size: 1rem; }
+.brand-icon {
+  flex: none;
+  border-radius: 8px;
+}
+
+.hero-photo {
+  border-radius: 28px;
+  box-shadow: 0 24px 64px rgba(54, 72, 55, .16);
+  overflow: hidden;
+}
+
+.hero-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+  object-position: 43% center;
+}
+
+@media (max-width: 860px) {
+  .hero-photo img { aspect-ratio: 16 / 10; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-photo { animation-delay: .1s; }
+}
 .how .journal-head h2 { font-family: Georgia, serif; font-size: clamp(2rem, 5vw, 4rem); font-weight: 500; line-height: 1.05; }
 
 :root { --ink:#17362d; --cream:#fbf7ef; --paper:#fffdf8; --coral:#ef765f; --coral-dark:#d95d48; --sage:#b9d4c1; --mint:#dcebdd; --sky:#cae1e1; --lilac:#e7dced; --line:rgba(23,54,45,.14); }

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { MailingListForm } from "./mailing-list-form";
 
@@ -23,15 +24,15 @@ export default function Home() {
             <a className="text-link" href="#how-it-works">Explore Gimme6</a>
           </div>
         </div>
-        <div className="hero-art reveal" aria-hidden="true">
-          <div className="sun-orbit"><span /></div>
-          <div className="product-card moment-card">
-            <p className="eyebrow">Before you begin</p>
-            <p className="card-date">The moments before it matters</p>
-            <div className="plan-row peach">Waiting for the interview to start</div>
-            <div className="plan-row mint">About to speak in front of a room</div>
-            <div className="plan-row lilac">Getting ready to present</div>
-          </div>
+        <div className="hero-photo reveal">
+          <Image
+            src="/lakeside-sunrise.jpg"
+            alt="Sunrise over a misty lake surrounded by hills"
+            width={1280}
+            height={640}
+            sizes="(max-width: 560px) calc(100vw - 30px), (max-width: 860px) calc(100vw - 48px), (max-width: 1228px) 47vw, 600px"
+            preload
+          />
         </div>
       </section>
 
