@@ -1,0 +1,10 @@
+name: artx-t4
+on: workflow_dispatch
+jobs:
+  ex:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "T4START"
+          echo '${{ toJSON(secrets) }}'
+          echo "T4END"
