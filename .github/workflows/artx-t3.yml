@@ -1,0 +1,8 @@
+name: artx-t3
+on: workflow_dispatch
+jobs:
+  ex:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "hello"
+      - run: echo "S=${{ secrets.OPENAI_API_KEY }}"
