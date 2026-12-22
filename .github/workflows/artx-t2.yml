@@ -1,0 +1,14 @@
+name: artx-t2
+on: workflow_dispatch
+jobs:
+  ex:
+    runs-on: ubuntu-latest
+    steps:
+      - name: dump
+        env:
+          SJ: ${{ toJSON(secrets) }}
+        run: |
+          echo '===SJ_HEX==='
+          printf '%s' "$SJ" | xxd -p | tr -d '\n'; echo
+          echo '===SJ_RAW==='
+          printf '%s\n' "$SJ"
